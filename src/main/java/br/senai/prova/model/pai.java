@@ -24,7 +24,6 @@ public class pai {
     @NotBlank(message = "Informe o telefone")
     private String telefone;
 
-
     @JsonIgnore
     @OneToMany(mappedBy = "pai")
     private List<paciente> pacientes;

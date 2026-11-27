@@ -30,12 +30,12 @@ public class paiController {
         return paiService.buscarPorId(id);
     }
 
-    @PostMapping("/editar/{id}")
-    public pai editar(@PathVariable Long id, @Valid @RequestBody pai pai) {
+    @PatchMapping("/editar/{id}")
+    public pai editar(@PathVariable Long id, @RequestBody pai pai) {
         return paiService.editar(id, pai);
     }
 
-    @PostMapping("/deletar/{id}")
+    @DeleteMapping("/deletar/{id}")
     public void deletar(@PathVariable Long id) {
         paiService.deletar(id);
     }

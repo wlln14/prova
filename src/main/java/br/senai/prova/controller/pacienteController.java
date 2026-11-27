@@ -30,12 +30,12 @@ public class pacienteController {
         return pacienteService.cadastrar(paciente);
     }
 
-    @PostMapping("/editar/{id}")
+    @PatchMapping("/editar/{id}")
     public paciente editar(@PathVariable Long id, @Valid @RequestBody paciente paciente) {
         return pacienteService.editar(id, paciente);
     }
 
-    @PostMapping("/deletar/{id}")
+    @DeleteMapping("/deletar/{id}")
     public void deletar(@PathVariable Long id) {
         pacienteService.deletar(id);
     }

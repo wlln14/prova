@@ -31,17 +31,18 @@ public class consultaService {
         return repository.save(item);
     }
 
-    public consulta salvar(consulta item, Long pacienteId) {
-        item.setPaciente(pacienteService.buscarPorId(pacienteId));
-        return repository.save(item);
-    }
 
     public consulta cadastrar(consulta item) { return salvar(item); }
 
     public consulta editar(Long id, consulta item) {
         consulta existente = buscarPorId(id);
-        existente.setData(item.getData());
-        existente.setHora(item.getHora());
+        if (item.getData() != null) {
+            existente.setData(item.getData());
+        }
+        if (item.getHora() != null) {
+            existente.setHora(item.getHora());
+        }
+
         if (item.getPaciente() != null && item.getPaciente().getIdPaciente() != null) {
             existente.setPaciente(pacienteService.buscarPorId(item.getPaciente().getIdPaciente()));
         }

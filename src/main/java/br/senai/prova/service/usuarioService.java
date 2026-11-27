@@ -2,15 +2,18 @@ package br.senai.prova.service;
 
 import br.senai.prova.model.usuarios;
 import br.senai.prova.repository.usuarioRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
 public class usuarioService {
     private final usuarioRepository repository;
+    private final PasswordEncoder hash;
 
-    public usuarioService(usuarioRepository repository) {
+    public usuarioService(usuarioRepository repository, PasswordEncoder hash) {
         this.repository = repository;
+        this.hash = hash;
     }
 
     public List<usuarios> listar() {
@@ -23,6 +26,8 @@ public class usuarioService {
     }
 
     public usuarios salvar(usuarios item) {
+        item.setSenha(hash.encode(item.getSenha()));
+
         return repository.save(item);
     }
 
@@ -30,9 +35,19 @@ public class usuarioService {
 
     public usuarios editar(Long id, usuarios item) {
         usuarios existente = buscarPorId(id);
-        existente.setNome(item.getNome());
-        existente.setLogin(item.getLogin());
-        existente.setSenha(item.getSenha());
+
+        if (item.getNome() != null) {
+            existente.setNome(item.getNome());
+        }
+
+        if (item.getLogin() != null) {
+            existente.setLogin(item.getLogin());
+        }
+
+        if (item.getSenha() != null) {
+            existente.setSenha(hash.encode(item.getSenha()));
+        }
+
         return repository.save(existente);
     }
 

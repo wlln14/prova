@@ -42,19 +42,18 @@ public class pacienteService {
 
     public paciente editar(Long id, paciente item) {
         paciente existente = buscarPorId(id);
-        existente.setNome(item.getNome());
-        if (item.getPai() != null && item.getPai().getIdPai() != null) {
-            existente.setPai(paiService.buscarPorId(item.getPai().getIdPai()));
+
+        if (item.getNome() != null) {
+            existente.setNome(item.getNome());
         }
+
+        if (item.getPai().getIdPai() != null) {
+            existente.setPai(item.getPai());
+        }
+
         return repository.save(existente);
     }
 
-    public paciente editar(Long id, paciente item, Long paiId) {
-        paciente existente = buscarPorId(id);
-        existente.setNome(item.getNome());
-        existente.setPai(paiService.buscarPorId(paiId));
-        return repository.save(existente);
-    }
 
     public void deletar(Long id) {
         repository.deleteById(id);

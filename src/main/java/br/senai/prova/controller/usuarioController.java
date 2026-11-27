@@ -30,12 +30,12 @@ public class usuarioController {
         return usuarioService.buscarPorId(id);
     }
 
-    @PostMapping("/editar/{id}")
-    public usuarios editar(@PathVariable Long id, @Valid @RequestBody usuarios usuarios) {
+    @PatchMapping("/editar/{id}")
+    public usuarios editar(@PathVariable Long id, @RequestBody usuarios usuarios) {
         return usuarioService.editar(id, usuarios);
     }
 
-    @PostMapping("/deletar/{id}")
+    @DeleteMapping("/deletar/{id}")
     public void deletar(@PathVariable Long id) {
         usuarioService.deletar(id);
     }

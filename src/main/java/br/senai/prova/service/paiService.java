@@ -22,21 +22,27 @@ public class paiService {
             .orElseThrow(() -> new IllegalArgumentException("Responsável não encontrado(a)"));
     }
 
-    public pai salvar(pai item) {
-        return repository.save(item);
-    }
-
-    public pai cadastrar(pai item) { return salvar(item); }
+    public pai cadastrar(pai item) { return repository.save(item); }
 
     public pai editar(Long id, pai item) {
         pai existente = buscarPorId(id);
-        existente.setNome(item.getNome());
-        existente.setCpf(item.getCpf());
-        existente.setTelefone(item.getTelefone());
+
+        if (item.getNome() != null) {
+            existente.setNome(item.getNome());
+        }
+
+        if (item.getCpf() != null) {
+            existente.setCpf(item.getCpf());
+        }
+
+        if (item.getTelefone() != null) {
+            existente.setTelefone(item.getTelefone());
+        }
+
         return repository.save(existente);
     }
 
     public void deletar(Long id) {
-        repository.deleteById(id);
+            repository.deleteById(id);
     }
 }

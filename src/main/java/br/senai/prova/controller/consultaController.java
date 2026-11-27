@@ -30,12 +30,12 @@ public class consultaController {
         return consultaService.buscarPorId(id);
     }
 
-    @PostMapping("/editar/{id}")
-    public consulta editar (@PathVariable Long id, @Valid @RequestBody consulta consulta) {
+    @PatchMapping("/editar/{id}")
+    public consulta editar (@PathVariable Long id,@RequestBody consulta consulta) {
         return consultaService.editar(id, consulta);
     }
 
-    @PostMapping("/deletar/{id}")
+    @DeleteMapping("/deletar/{id}")
     public void deletar (@PathVariable Long id) {
         consultaService.deletar(id);
     }
